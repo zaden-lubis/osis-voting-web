@@ -1,0 +1,758 @@
+/*
+ * GAYA VISUAL OSISVote
+ * Variabel warna berada di :root. Bagian berikut mengatur navigasi, kartu, formulir,
+ * hasil voting, halaman login, dan penyesuaian tampilan untuk layar kecil.
+ */
+:root
+{
+    --bg: #f5f7fb;
+    --surface: #fff;
+    --text: #102039;
+    --muted: #6d7890;
+    --line: #e7ebf3;
+    --primary: #1d5cf1;
+    --primary2: #7c3aed;
+    --danger: #dc3545;
+    --success: #15803d;
+    --shadow: 0 18px 50px rgba(17,31,63,.08);
+    --radius: 22px;
+}
+*
+{
+    box-sizing: border-box;
+}
+body
+{
+    margin: 0;
+    font-family: Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+a
+{
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Kerangka aplikasi dan navigasi */
+.app-shell
+{
+    min-height: 100vh;
+}
+.topbar
+{
+    height: 76px;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.brand
+{
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 800;
+    font-size: 20px;
+}
+.brand>span:last-child>span
+{
+    color: var(--primary);
+}
+.brand-mark,.login-logo span
+{
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg,var(--primary),var(--primary2));
+    color: #fff;
+    font-weight: 900;
+    box-shadow: 0 8px 20px rgba(29,92,241,.25);
+}
+.topnav
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.topnav a
+{
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #59657a;
+}
+.topnav a:hover
+{
+    background: #eef3ff;
+    color: var(--primary);
+}
+.topnav .nav-user
+{
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+/* Lebar konten, footer, dan area halaman */
+.page-wrap
+{
+    width: min(1180px,90%);
+    margin: 36px auto 60px;
+}
+.footer
+{
+    text-align: center;
+    color: #8993a7;
+    font-size: 13px;
+    padding: 0 0 28px;
+}
+
+/* Banner/hero dan teks pengantar halaman */
+.hero
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    background: linear-gradient(135deg,#0d1b3f,#163a78);
+    color: #fff;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+}
+.hero .muted
+{
+    color: #c5d0e7;
+    max-width: 700px;
+}
+.hero h1
+{
+    font-size: clamp(32px,5vw,54px);
+    line-height: 1;
+    margin: 7px 0 15px;
+    letter-spacing: -1.8px;
+}
+.hero h1 span
+{
+    background: linear-gradient(90deg,#7cb0ff,#c7b5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.eyebrow
+{
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    font-weight: 800;
+    margin: 0;
+    color: #8caefb;
+}
+.live-dot
+{
+    font-size: 11px;
+    color: #72f2ae;
+}
+.admin-hero
+{
+    min-height: 260px;
+}
+.student-hero
+{
+    min-height: 260px;
+}
+.muted
+{
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Tombol utama, tombol alternatif, dan tombol aksi */
+.btn
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 13px;
+    padding: 12px 17px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn-primary
+{
+    background: linear-gradient(135deg,var(--primary),var(--primary2));
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(38,71,205,.25);
+}
+.btn-outline
+{
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+.btn-danger
+{
+    background: #fff0f1;
+    color: var(--danger);
+    border: 1px solid #ffd2d7;
+}
+.btn-sm
+{
+    padding: 8px 11px;
+    font-size: 12px;
+}
+.btn-lg
+{
+    padding: 14px 18px;
+}
+.btn-full
+{
+    width: 100%;
+    margin-top: 10px;
+}
+.btn-row
+{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Ringkasan statistik di dashboard admin */
+.stat-grid
+{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+}
+.stat-card,.panel,.result-card,.notice
+{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.stat-card
+{
+    padding: 22px;
+}
+.stat-card span,.stat-card small
+{
+    display: block;
+    color: var(--muted);
+}
+.stat-card strong
+{
+    display: block;
+    font-size: 38px;
+    margin: 8px 0;
+}
+.panel
+{
+    padding: 26px;
+}
+.section-head
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+.section-head h1,.section-head h2
+{
+    margin: 2px 0 6px;
+    letter-spacing: -.8px;
+}
+.table
+{
+    width: 100%;
+    border-collapse: collapse;
+}
+.table th,.table td
+{
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 14px;
+}
+.table th
+{
+    color: #6e7890;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+.empty
+{
+    padding: 30px;
+    text-align: center;
+    color: #8690a3;
+}
+.candidate-pill,.number-badge,.status
+{
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+.candidate-pill
+{
+    background: #eef3ff;
+    color: var(--primary);
+}
+.number-badge
+{
+    background: #edf2ff;
+    color: var(--primary);
+}
+.status.done
+{
+    background: #e9f8ee;
+    color: var(--success);
+}
+.status.pending
+{
+    background: #fff7df;
+    color: #9a6c00;
+}
+
+/* Kolom formulir dan tabel/data */
+.two-col
+{
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+}
+.students-layout
+{
+    grid-template-columns: 360px 1fr;
+}
+.form-grid
+{
+    display: grid;
+    gap: 14px;
+}
+.form-grid label
+{
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #3f4a61;
+}
+.form-grid input,.form-grid textarea,.form-grid select
+{
+    width: 100%;
+    padding: 12px 13px;
+    border-radius: 13px;
+    border: 1px solid #dfe5ef;
+    background: #fbfcff;
+    font: inherit;
+    color: var(--text);
+    outline: none;
+}
+.form-grid input:focus,.form-grid textarea:focus
+{
+    border-color: #8daeff;
+    box-shadow: 0 0 0 4px #edf3ff;
+}
+.flash
+{
+    margin: 20px auto 0;
+    width: min(1180px,90%);
+    padding: 13px 15px;
+    border-radius: 13px;
+    font-weight: 700;
+}
+.flash.error
+{
+    background: #fff0f1;
+    color: #a61b28;
+    border: 1px solid #ffd2d7;
+}
+.flash.success
+{
+    background: #ecfbf0;
+    color: #176a31;
+    border: 1px solid #ccefd6;
+}
+
+/* Kartu kandidat yang ditampilkan kepada siswa/admin */
+.candidate-grid
+{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+.candidate-card
+{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+.candidate-photo
+{
+    height: 220px;
+    background: linear-gradient(135deg,#e7efff,#f3ecff);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.candidate-photo img
+{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.candidate-photo span
+{
+    font-size: 64px;
+    font-weight: 900;
+    color: #a6b8dc;
+}
+.candidate-body
+{
+    padding: 20px;
+}
+.candidate-body h3
+{
+    font-size: 24px;
+    margin: 10px 0 12px;
+}
+.candidate-body p
+{
+    color: #6b7587;
+    line-height: 1.55;
+    font-size: 14px;
+}
+.table-panel
+{
+    min-width: 0;
+}
+.table-scroll
+{
+    overflow: auto;
+}
+.status-card,.live-card
+{
+    min-width: 165px;
+    padding: 17px 18px;
+    border-radius: 19px;
+    background: rgba(255,255,255,.11);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(10px);
+}
+.status-card span,.live-card span
+{
+    display: block;
+    color: #c5d0e7;
+    font-size: 12px;
+}
+.status-card strong,.live-card strong
+{
+    display: block;
+    margin-top: 6px;
+    font-size: 18px;
+}
+.status-card.done
+{
+    background: rgba(65,201,120,.14);
+}
+.notice
+{
+    padding: 19px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+.success-box strong
+{
+    color: #176a31;
+}
+.success-box span
+{
+    color: #617086;
+}
+.hint
+{
+    font-size: 12px;
+    color: #8591a5;
+    background: #eef2f8;
+    padding: 8px 12px;
+    border-radius: 99px;
+}
+
+/* Kartu hasil suara dan batang persentase */
+.results-grid
+{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+.result-card
+{
+    padding: 24px;
+}
+.result-top
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.result-percent
+{
+    font-weight: 900;
+    font-size: 20px;
+}
+.result-card h2
+{
+    margin: 18px 0 14px;
+    font-size: 26px;
+}
+.bar
+{
+    height: 12px;
+    border-radius: 99px;
+    background: #edf0f6;
+    overflow: hidden;
+}
+.bar span
+{
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg,var(--primary),var(--primary2));
+    transition: width .5s ease;
+}
+.result-value
+{
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 14px;
+}
+.result-value strong
+{
+    font-size: 38px;
+}
+.result-value span
+{
+    color: var(--muted);
+}
+.poll-note
+{
+    margin-top: 15px;
+    text-align: center;
+    color: #7c8799;
+    font-size: 12px;
+}
+.pulse
+{
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #36c878;
+    box-shadow: 0 0 0 6px rgba(54,200,120,.10);
+    margin-right: 7px;
+}
+
+/* Halaman login */
+.login-body
+{
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at 20% 10%,#e9efff,transparent 32%),radial-gradient(circle at 90% 80%,#efe6ff,transparent 30%),#f6f8fc;
+}
+.login-card
+{
+    width: min(440px,100%);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 70px rgba(26,40,76,.14);
+    border-radius: 30px;
+    padding: 34px;
+}
+.login-logo
+{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.login-logo span
+{
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    font-size: 24px;
+}
+.login-card h1
+{
+    text-align: center;
+    margin: 0;
+    font-size: 34px;
+    letter-spacing: -1.5px;
+}
+.login-card h1 span
+{
+    color: var(--primary);
+}
+.login-card>.muted
+{
+    text-align: center;
+    margin: 10px 0 22px;
+}
+.demo-box
+{
+    margin-top: 18px;
+    background: #f8f9fc;
+    border: 1px dashed #dce2ee;
+    border-radius: 16px;
+    padding: 13px;
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: #6c778b;
+}
+.demo-box strong
+{
+    color: var(--text);
+    margin-bottom: 3px;
+}
+.poll-note .live-dot
+{
+    color: #36c878;
+}
+.candidate-card.selectable
+{
+    transition: .2s transform,.2s box-shadow;
+}
+.candidate-card.selectable:hover
+{
+    transform: translateY(-3px);
+    box-shadow: 0 24px 60px rgba(17,31,63,.12);
+}
+
+/* Penyesuaian tablet dan layar lebih kecil */
+@media(max-width:900px)
+{
+    .topnav
+    {
+    gap: 0;
+    }
+    .topnav a: not(.nav-user);
+    {
+    display: none;
+    }
+
+/* Ringkasan statistik di dashboard admin */
+    .stat-grid
+    {
+    grid-template-columns: repeat(2,1fr);
+    }
+    .two-col,.students-layout
+    {
+    grid-template-columns: 1fr;
+    }
+    .candidate-grid,.results-grid
+    {
+    grid-template-columns: 1fr;
+    }
+
+/* Banner/hero dan teks pengantar halaman */
+    .hero
+    {
+    align-items: flex-start;
+    flex-direction: column;
+    }
+
+/* Lebar konten, footer, dan area halaman */
+    .page-wrap
+    {
+    width: min(94%,1180px);
+    }
+    .table th,.table td
+    {
+    white-space: nowrap;
+    }
+}
+
+/* Penyesuaian ponsel */
+@media(max-width:520px)
+{
+    .topbar
+    {
+    padding: 0 4%;
+    height: 68px;
+    }
+    .brand
+    {
+    font-size: 18px;
+    }
+
+/* Lebar konten, footer, dan area halaman */
+    .page-wrap
+    {
+    margin-top: 22px;
+    }
+
+/* Banner/hero dan teks pengantar halaman */
+    .hero
+    {
+    padding: 26px;
+    border-radius: 23px;
+    }
+    .hero h1
+    {
+    font-size: 34px;
+    }
+
+/* Ringkasan statistik di dashboard admin */
+    .stat-grid
+    {
+    grid-template-columns: 1fr 1fr;
+    }
+    .stat-card
+    {
+    padding: 16px;
+    }
+    .stat-card strong
+    {
+    font-size: 30px;
+    }
+    .candidate-photo
+    {
+    height: 190px;
+    }
+    .panel
+    {
+    padding: 19px;
+    }
+    .login-card
+    {
+    padding: 27px 20px;
+    border-radius: 24px;
+    }
+}
